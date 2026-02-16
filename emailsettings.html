@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Preferences</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .form-card {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: none;
+            border-radius: 15px;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            text-align: center;
+            border: none;
+        }
+        .header-section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: -2rem -2rem 2rem -2rem;
+            padding: 2rem;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            border-bottom: 3px solid #f8f9fa;
+        }
+        .header-title {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 2rem;
+        }
+        .header-description {
+            color: #6c757d;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+        .form-check {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        .form-check:hover {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .form-check-input:focus {
+            border-color: #667eea;
+            outline: 0;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+        }
+        .form-check-label {
+            color: #495057;
+            line-height: 1.5;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+        .btn-outline-primary {
+            border-color: #667eea;
+            color: #667eea;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .btn-outline-primary:hover {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .btn-outline-secondary {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .toggle-btn-container {
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            z-index: 999;
+            background: #000;
+            color: #fff;
+            padding: 8px 16px;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            left: 0;
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-form" class="skip-link">Skip to main content</a>
+    
+    <div class="container main-container">
+        <div class="row justify-content-center w-100">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                <div class="card form-card">
+                    <div class="card-body p-4">
+                        <header class="header-section">
+                            <h1 class="header-title" id="form-title">
+                                <i class="bi bi-envelope me-2" aria-hidden="true"></i>
+                                Email Preferences
+                            </h1>
+                            <p class="header-description" id="form-description">
+                                Manage your communication settings and choose which email notifications you'd like to receive. 
+                                You can update these preferences at any time.
+                            </p>
+                        </header>
+                        
+                        <form 
+                            id="main-form" 
+                            method="POST" 
+                            action="https://www.w3schools.com/action_page.php"
+                            aria-labelledby="form-title"
+                            aria-describedby="form-description"
+                            novalidate
+                            role="form"
+                        >
+                            <div class="toggle-btn-container text-end">
+                                <button 
+                                    type="button" 
+                                    id="toggleAllBtn" 
+                                    class="btn btn-secondary btn-sm" 
+                                    onclick="toggleAll()"
+                                    aria-describedby="toggle-description"
+                                    aria-pressed="false"
+                                >
+                                    <i class="bi bi-check2-square me-1" aria-hidden="true"></i>
+                                    <span id="toggle-text">Select All</span>
+                                </button>
+                                <div id="toggle-description" class="visually-hidden">
+                                    Toggle all email preferences on or off
+                                </div>
+                            </div>
+                            
+                            <fieldset class="preferences-section">
+                                <legend class="visually-hidden">Email Notification Preferences</legend>
+                                
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="checkbox" 
+                                        id="criticalAlerts" 
+                                        name="criticalAlerts" 
+                                        value="critical"
+                                        aria-describedby="criticalAlerts-desc"
+                                    >
+                                    <label class="form-check-label" for="criticalAlerts">
+                                        <i class="bi bi-exclamation-triangle-fill me-2 text-warning" aria-hidden="true"></i>
+                                        Critical alerts and notifications about your tax return
+                                    </label>
+                                    <div id="criticalAlerts-desc" class="visually-hidden">
+                                        Important notifications about your tax filing status
+                                    </div>
+                                </div>
+                                
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="checkbox" 
+                                        id="specialOffers" 
+                                        name="specialOffers" 
+                                        value="offers"
+                                        aria-describedby="specialOffers-desc"
+                                    >
+                                    <label class="form-check-label" for="specialOffers">
+                                        <i class="bi bi-tags-fill me-2 text-success" aria-hidden="true"></i>
+                                        Information about special offers for tax services
+                                    </label>
+                                    <div id="specialOffers-desc" class="visually-hidden">
+                                        Marketing emails about discounts and promotions
+                                    </div>
+                                </div>
+                                
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="checkbox" 
+                                        id="irsUpdates" 
+                                        name="irsUpdates" 
+                                        value="irs"
+                                        aria-describedby="irsUpdates-desc"
+                                    >
+                                    <label class="form-check-label" for="irsUpdates">
+                                        <i class="bi bi-bell-fill me-2 text-info" aria-hidden="true"></i>
+                                        Receive notifications of IRS changes and deadlines
+                                    </label>
+                                    <div id="irsUpdates-desc" class="visually-hidden">
+                                        Updates about tax law changes and filing deadlines
+                                    </div>
+                                </div>
+                                
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="checkbox" 
+                                        id="newsletter" 
+                                        name="newsletter" 
+                                        value="newsletter"
+                                        aria-describedby="newsletter-desc"
+                                    >
+                                    <label class="form-check-label" for="newsletter">
+                                        <i class="bi bi-newspaper me-2 text-primary" aria-hidden="true"></i>
+                                        Learn from a monthly tax newsletter with tax news and tips
+                                    </label>
+                                    <div id="newsletter-desc" class="visually-hidden">
+                                        Educational content about tax strategies and news
+                                    </div>
+                                </div>
+                            </fieldset>
+                            
+                            <div class="mt-4 pt-3" role="group" aria-labelledby="actions-label">
+                                <h2 id="actions-label" class="visually-hidden">Form Actions</h2>
+                                <div class="d-grid">
+                                    <button 
+                                        type="submit" 
+                                        class="btn btn-success btn-lg mb-3"
+                                        aria-describedby="save-description"
+                                    >
+                                        <i class="bi bi-floppy me-2" aria-hidden="true"></i>
+                                        Save Preferences
+                                    </button>
+                                    <div id="save-description" class="visually-hidden">
+                                        Submit your email preference selections
+                                    </div>
+                                </div>
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-outline-secondary me-md-1" 
+                                        onclick="selectAll()"
+                                        aria-describedby="select-all-desc"
+                                    >
+                                        <i class="bi bi-check-all me-1" aria-hidden="true"></i>
+                                        Select All
+                                    </button>
+                                    <div id="select-all-desc" class="visually-hidden">
+                                        Check all email preference options
+                                    </div>
+                                    
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-outline-secondary" 
+                                        onclick="clearAll()"
+                                        aria-describedby="clear-all-desc"
+                                    >
+                                        <i class="bi bi-x-square me-1" aria-hidden="true"></i>
+                                        Clear All
+                                    </button>
+                                    <div id="clear-all-desc" class="visually-hidden">
+                                        Uncheck all email preference options
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <footer class="card-footer bg-light text-center py-3">
+                        <small class="text-muted">
+                            <i class="bi bi-lock me-1" aria-hidden="true"></i>
+                            Your preferences are securely saved and can be changed at any time
+                        </small>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-messages" aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form submission handler with validation
+        document.getElementById('main-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if at least one checkbox is selected
+            const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            
+            // Remove any existing alerts
+            const existingAlerts = document.querySelectorAll('.alert');
+            existingAlerts.forEach(alert => alert.remove());
+            
+            // Clear previous status messages
+            const statusDiv = document.getElementById('status-messages');
+            statusDiv.textContent = '';
+            
+            if (checkedBoxes.length === 0) {
+                // Display error alert if no checkboxes are selected
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
+                errorDiv.setAttribute('role', 'alert');
+                errorDiv.innerHTML = `
+                    <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>
+                    Please select at least one email preference before saving.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                `;
+                
+                this.parentNode.insertBefore(errorDiv, this.nextSibling);
+                
+                // Update status for screen readers
+                statusDiv.textContent = 'Error: Please select at least one email preference before saving.';
+                
+                // Focus the first checkbox for accessibility
+                document.getElementById('criticalAlerts').focus();
+                
+                // Auto-hide error alert after 5 seconds
+                setTimeout(() => {
+                    if (errorDiv.parentNode) {
+                        errorDiv.remove();
+                    }
+                }, 5000);
+                
+                return; // Stop form submission
+            }
+            
+            // If validation passes, proceed with form submission
+            const preferences = Array.from(checkedBoxes).map(box => box.name);
+            
+            // Show success message with Bootstrap alert
+            const successDiv = document.createElement('div');
+            successDiv.className = 'alert alert-success alert-dismissible fade show mt-3';
+            successDiv.setAttribute('role', 'alert');
+            successDiv.innerHTML = `
+                <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
+                <strong>Success!</strong> Email preferences saved successfully! You selected ${checkedBoxes.length} preference${checkedBoxes.length > 1 ? 's' : ''}.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            
+            this.parentNode.insertBefore(successDiv, this.nextSibling);
+            
+            // Update status for screen readers
+            statusDiv.textContent = `Success: Email preferences saved successfully! You selected ${checkedBoxes.length} preference${checkedBoxes.length > 1 ? 's' : ''}.`;
+            
+            console.log('Selected preferences:', preferences);
+            
+            // Auto-hide success alert after 4 seconds
+            setTimeout(() => {
+                if (successDiv.parentNode) {
+                    successDiv.remove();
+                }
+            }, 4000);
+            
+            // Uncomment the next line to actually submit the form
+            // this.submit();
+        });
+        
+        // Toggle all checkboxes and update button text
+        function toggleAll() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const toggleBtn = document.getElementById('toggleAllBtn');
+            
+            const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+            
+            if (allChecked) {
+                checkboxes.forEach(checkbox => checkbox.checked = false);
+                toggleBtn.innerHTML = '<i class="bi bi-check2-square me-1" aria-hidden="true"></i><span id="toggle-text">Select All</span>';
+                toggleBtn.setAttribute('aria-pressed', 'false');
+            } else {
+                checkboxes.forEach(checkbox => checkbox.checked = true);
+                toggleBtn.innerHTML = '<i class="bi bi-dash-square me-1" aria-hidden="true"></i><span id="toggle-text">Deselect All</span>';
+                toggleBtn.setAttribute('aria-pressed', 'true');
+            }
+        }
+        
+        // Select all checkboxes
+        function selectAll() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => checkbox.checked = true);
+            const toggleBtn = document.getElementById('toggleAllBtn');
+            toggleBtn.innerHTML = '<i class="bi bi-dash-square me-1" aria-hidden="true"></i><span id="toggle-text">Deselect All</span>';
+            toggleBtn.setAttribute('aria-pressed', 'true');
+        }
+        
+        // Clear all checkboxes
+        function clearAll() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => checkbox.checked = false);
+            const toggleBtn = document.getElementById('toggleAllBtn');
+            toggleBtn.innerHTML = '<i class="bi bi-check2-square me-1" aria-hidden="true"></i><span id="toggle-text">Select All</span>';
+            toggleBtn.setAttribute('aria-pressed', 'false');
+        }
+        
+        // Update toggle button text when individual checkboxes are clicked
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'checkbox') {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                const toggleBtn = document.getElementById('toggleAllBtn');
+                const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+                
+                if (allChecked) {
+                    toggleBtn.innerHTML = '<i class="bi bi-dash-square me-1" aria-hidden="true"></i><span id="toggle-text">Deselect All</span>';
+                    toggleBtn.setAttribute('aria-pressed', 'true');
+                } else {
+                    toggleBtn.innerHTML = '<i class="bi bi-check2-square me-1" aria-hidden="true"></i><span id="toggle-text">Select All</span>';
+                    toggleBtn.setAttribute('aria-pressed', 'false');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
